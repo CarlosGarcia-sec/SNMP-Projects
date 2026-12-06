@@ -30,3 +30,5 @@ wheels/
 # Sistema operativo
 .DS_Store
 Thumbs.db 
+# Secretos
+.env

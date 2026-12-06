@@ -1,3 +1,5 @@
+import os
+import sys
 import asyncio
 from snmp_library_v2 import snmp_requests, ObjectType, ObjectIdentity
 import smtplib
@@ -7,9 +9,14 @@ from scapy.all import sniff, IP, ICMP
 from datetime import datetime
 
 # Configuración de correos
-EMAIL_SENDER = "snmp.846499@gmail.com"  # Dirección de correo del remitente
-EMAIL_PASSWORD = "ssih qrou lcaw kygk"  # Contraseña del correo del remitente
-EMAIL_RECEIVER = "garciagraciac8@gmail.com"  # Dirección de correo del destinatario
+# Credenciales leídas de variables de entorno (nunca en el código).
+# Antes de ejecutar: export EMAIL_SENDER=... EMAIL_PASSWORD=... EMAIL_RECEIVER=...
+# EMAIL_PASSWORD debe ser una contraseña de aplicación de Gmail.
+EMAIL_SENDER = os.environ.get("EMAIL_SENDER")
+EMAIL_PASSWORD = os.environ.get("EMAIL_PASSWORD")
+EMAIL_RECEIVER = os.environ.get("EMAIL_RECEIVER")
+if not all((EMAIL_SENDER, EMAIL_PASSWORD, EMAIL_RECEIVER)):
+    sys.exit("Faltan variables de entorno: EMAIL_SENDER, EMAIL_PASSWORD y EMAIL_RECEIVER")
 
 # Configuración del agente SNMP
 agent_ip = "155.210.157.12"  # IP del agente SNMP a monitorizar
