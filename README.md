@@ -36,3 +36,14 @@ Each script has its own specific functionality. Check the documentation within e
 ## Author
 
 Carlos García Gracia
+
+## Configuración de credenciales
+
+`alarm_garciagracia.py` envía alertas por correo y lee las credenciales de variables de entorno, nunca del código:
+
+```bash
+export EMAIL_SENDER="remitente@gmail.com"
+export EMAIL_PASSWORD="contraseña-de-aplicación"
+export EMAIL_RECEIVER="destinatario@ejemplo.com"
+python alarm_garciagracia.py
+```
